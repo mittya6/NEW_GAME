@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ねこの散歩道</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>ねこの散歩道</h1>
+    <div id="clock"><span id="day-label">1日目</span><span id="time-label">朝</span></div>
+    <button id="music-btn" type="button" aria-label="音楽のオン・オフ">♪</button>
+  </header>
+
+  <section id="stage" aria-label="町の風景">
+    <img id="town" src="img/town.png" alt="静かな日本の町の風景">
+    <div id="tint"></div>
+    <div id="spots"></div>
+    <div id="cat" aria-label="猫">
+      <svg viewBox="0 0 100 70" width="100%" height="100%">
+        <ellipse cx="50" cy="64" rx="30" ry="5" fill="rgba(60,50,40,.25)"/>
+        <path id="tail" d="M78 46 Q96 40 92 18" stroke="#5b4a3f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="50" cy="46" rx="30" ry="17" fill="#6b5847"/>
+        <ellipse cx="50" cy="50" rx="24" ry="12" fill="#7d6855"/>
+        <circle cx="26" cy="34" r="15" fill="#6b5847"/>
+        <path d="M15 26 L13 12 L24 20 Z" fill="#6b5847"/>
+        <path d="M32 21 L38 9 L42 22 Z" fill="#6b5847"/>
+        <path d="M17 23 L16 16 L22 20 Z" fill="#d9a7a0"/>
+        <path d="M34 19 L37 13 L39 20 Z" fill="#d9a7a0"/>
+        <circle id="eye" cx="21" cy="34" r="2.4" fill="#2b2119"/>
+        <path d="M12 40 Q15 42 18 40" stroke="#2b2119" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <g id="legs" stroke="#5b4a3f" stroke-width="6" stroke-linecap="round">
+          <line id="leg1" x1="34" y1="58" x2="32" y2="66"/>
+          <line id="leg2" x1="46" y1="60" x2="48" y2="67"/>
+          <line id="leg3" x1="62" y1="60" x2="60" y2="67"/>
+          <line id="leg4" x1="72" y1="57" x2="75" y2="65"/>
+        </g>
+        <text id="zzz" x="8" y="14" font-size="13" fill="#7a8aa0" opacity="0">z z</text>
+      </svg>
+    </div>
+    <div id="bubble" hidden></div>
+  </section>
+
+  <section id="panel">
+    <div id="place-name">町の通り</div>
+    <p id="message">朝の町は、まだ少し眠そうだ。どこへ行こうか。急ぐ理由はない。</p>
+    <div id="actions">
+      <button type="button" data-action="look">ようすを見る</button>
+      <button type="button" data-action="nap">昼寝する</button>
+      <button type="button" data-action="sun">日向ぼっこ</button>
+      <button type="button" data-action="wall">塀の上を歩く</button>
+      <button type="button" data-action="time">時間を進める</button>
+    </div>
+    <p id="hint">←→↑↓キー / WASD / タップ・クリックで移動。光る場所に近づくと、町のようすが読める。</p>
+    <div id="log-wrap">
+      <div id="log-title">今日見たこと <span id="seen-count"></span></div>
+      <ul id="log"></ul>
+    </div>
+  </section>
+</main>
+<audio id="bgm-day" src="audio/day.ogg" loop preload="auto"></audio>
+<audio id="bgm-night" src="audio/night.ogg" loop preload="auto"></audio>
+<script src="src/game.js"></script>
+</body>
+</html>
