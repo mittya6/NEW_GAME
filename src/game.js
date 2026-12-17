@@ -189,14 +189,16 @@ function renderNotebook() {
   // 地図: 訪れた場所が埋まる
   const dots = SPOTS.map((s, i) => {
     const seenCount = TIMES.filter((t) => state.seen.has(s.id + ":" + t)).length;
-    const y = i % 2 ? 30 : 14;
+    const y = i % 2 ? 33 : 13;
+    const short = {bakery:"パン屋",bench:"大樹のベンチ",alley:"洗濯物の路地",shrine:"小さな神社",store:"小さな商店",river:"川辺と橋"}[s.id];
+    const anchor = s.id === "river" ? "end" : "middle";
     return `<g class="map-spot${seenCount ? " visited" : ""}">
       <circle cx="${s.x}" cy="${y}" r="3.2"></circle>
-      <text x="${s.x}" y="${y - 5}" text-anchor="middle">${esc(s.name)}</text>
+      <text x="${s.x}" y="${y - 5}" text-anchor="${anchor}">${esc(short)}</text>
       <text x="${s.x}" y="${y + 8}" text-anchor="middle" class="map-count">${seenCount}/4</text></g>`;
   }).join("");
-  const map = `<svg id="town-map" viewBox="0 0 100 42" role="img" aria-label="ひなた町の地図">
-    <path d="M4 24 Q 30 18 55 23 T 96 20" class="map-street"></path>
+  const map = `<svg id="town-map" viewBox="0 0 100 45" role="img" aria-label="ひなた町の地図">
+    <path d="M4 23 Q 30 20 55 23 T 96 21" class="map-street"></path>
     <path d="M93 2 Q 89 14 94 26 T 92 42" class="map-river"></path>
     ${dots}</svg>`;
   const scentRows = SPOTS.map((s) => {

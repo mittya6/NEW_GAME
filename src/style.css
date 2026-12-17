@@ -45,8 +45,8 @@ h1{font-size:24px;margin:0;letter-spacing:.12em;font-weight:600}
 .map-river{fill:none;stroke:#9db8c9;stroke-width:3;stroke-linecap:round;opacity:.8}
 .map-spot circle{fill:#e8dbc2;stroke:#c9b48a;stroke-width:.6}
 .map-spot.visited circle{fill:#e8a54b;stroke:#b97e2e}
-.map-spot text{font-size:3.4px;fill:#6b5844}
-.map-spot .map-count{font-size:3px;fill:#9a8668}
+.map-spot text{font-size:2.7px;fill:#6b5844}
+.map-spot .map-count{font-size:2.5px;fill:#9a8668}
 .nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px}
 .nb-group h4{margin:4px 0 2px;font-size:13px}
 .nb-group ul,.nb-list{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#6b5844}
