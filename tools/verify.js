@@ -91,6 +91,58 @@ function check(name, cond) {
   check("昼BGMが読み込まれる", await page.evaluate(() => document.getElementById("bgm-day").readyState >= 2));
   check("夜BGMが読み込まれる", await page.evaluate(() => document.getElementById("bgm-night").readyState >= 2));
 
+  // --- 猫の習性アクション・収集・手帳 ---
+  // 神社にいる状態（2日目・朝）: 場所固有ボタンが出る
+  check("場所固有アクションが表示される", await page.evaluate(() =>
+    !document.getElementById("spot-action").hidden &&
+    document.getElementById("spot-action").textContent.includes("鳩")));
+  await page.click("#spot-action"); await page.waitForTimeout(300);
+  check("習性アクションで落とし物を拾う", await page.evaluate(() =>
+    window.__game.state.items.has("shrine:day")));
+  check("落とし物の文が表示される", (await page.textContent("#message")).includes("おみくじ"));
+  await page.click("#spot-action"); await page.waitForTimeout(300);
+  check("2回目は重複収集しない", await page.evaluate(() =>
+    window.__game.state.items.size === 1));
+
+  // 匂いを嗅ぐ → 記録、4時間帯そろうと豆知識が開く
+  await page.click('[data-action="sniff"]'); await page.waitForTimeout(200);
+  check("匂いを記録する", await page.evaluate(() =>
+    window.__game.state.scents.has("shrine:morning")));
+  for (let i = 0; i < 3; i++) {
+    await page.click('[data-action="time"]'); await page.waitForTimeout(200);
+    await page.click('[data-action="sniff"]'); await page.waitForTimeout(200);
+  }
+  check("匂い4つで豆知識が開く", await page.evaluate(() =>
+    window.__game.state.trivia.has("shrine") &&
+    window.__game.state.scents.size === 4));
+  check("豆知識の文が表示される", (await page.textContent("#message")).includes("秋祭り"));
+
+  // 夕・夜グループの落とし物（今は夜のはず）
+  check("夜になっている", (await page.textContent("#time-label")) === "夜");
+  await page.click("#spot-action"); await page.waitForTimeout(300);
+  check("夜の落とし物は別物", await page.evaluate(() =>
+    window.__game.state.items.has("shrine:night") &&
+    window.__game.state.items.size === 2));
+
+  // 手帳UI
+  await page.click("#notebook-btn"); await page.waitForTimeout(300);
+  const nbText = await page.textContent("#notebook");
+  check("手帳が開いて収集状況が見える", nbText.includes("ねこ手帳") &&
+        nbText.includes("匂いの記録（4/24）") && nbText.includes("落とし物（2/12）") &&
+        nbText.includes("町の豆知識（1/6）"));
+  check("地図に訪れた場所が埋まる", await page.evaluate(() =>
+    document.querySelectorAll(".map-spot.visited").length >= 2));
+  check("未発見はヒント付きで伏せられる", nbText.includes("？？？"));
+  await page.screenshot({ path: path.join(ROOT, "verify", "04-notebook.png"), fullPage: true });
+
+  // セーブ保持: リロードしても収集が残る
+  await page.reload(); await page.waitForTimeout(600);
+  check("リロード後も収集が保持される", await page.evaluate(() =>
+    window.__game.state.items.size === 2 &&
+    window.__game.state.scents.size === 4 &&
+    window.__game.state.trivia.size === 1));
+  await page.evaluate(() => localStorage.removeItem("neko-sanpomichi-v1"));
+
   await page.screenshot({ path: path.join(ROOT, "verify", "02-morning.png") });
 
   // スマホ幅

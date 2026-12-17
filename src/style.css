@@ -33,3 +33,22 @@ h1{font-size:24px;margin:0;letter-spacing:.12em;font-weight:600}
 #log-title{font-size:13px;font-weight:700;color:#8a6d4a}
 #log{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.8;color:#6b5844;max-height:120px;overflow:auto}
 @media(max-width:600px){h1{font-size:19px}#message{font-size:15px}#cat{width:14%}}
+#cat.inbox svg{transform:scale(.82) translateY(6%)}
+#cat.flip.inbox svg{transform:scaleX(-1) scale(.82) translateY(6%)}
+#spot-action{background:#f3dfae;border-color:#c9a45c;font-weight:700}
+#notebook{margin-top:14px;border-top:1px dashed #e2d3b8;padding-top:10px}
+#notebook h3{margin:0 0 4px;font-size:16px;letter-spacing:.1em;color:#8a6d4a}
+.nb-note{margin:0 0 8px;font-size:12.5px;color:#9a8668}
+.nb-head{margin:14px 0 6px;font-size:13.5px;color:#8a6d4a}
+#town-map{width:100%;height:auto;background:#f7efdb;border:1px solid #e2d3b8;border-radius:10px}
+.map-street{fill:none;stroke:#d9c49a;stroke-width:2.4;stroke-linecap:round}
+.map-river{fill:none;stroke:#9db8c9;stroke-width:3;stroke-linecap:round;opacity:.8}
+.map-spot circle{fill:#e8dbc2;stroke:#c9b48a;stroke-width:.6}
+.map-spot.visited circle{fill:#e8a54b;stroke:#b97e2e}
+.map-spot text{font-size:3.4px;fill:#6b5844}
+.map-spot .map-count{font-size:3px;fill:#9a8668}
+.nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px}
+.nb-group h4{margin:4px 0 2px;font-size:13px}
+.nb-group ul,.nb-list{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#6b5844}
+.nb-list li{margin-bottom:6px}
+.unknown{color:#b3a284}

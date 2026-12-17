@@ -47,13 +47,17 @@
     <div id="place-name">町の通り</div>
     <p id="message">朝の町は、まだ少し眠そうだ。どこへ行こうか。急ぐ理由はない。</p>
     <div id="actions">
+      <button type="button" id="spot-action" hidden></button>
       <button type="button" data-action="look">ようすを見る</button>
+      <button type="button" data-action="sniff">匂いを嗅ぐ</button>
       <button type="button" data-action="nap">昼寝する</button>
       <button type="button" data-action="sun">日向ぼっこ</button>
       <button type="button" data-action="wall">塀の上を歩く</button>
       <button type="button" data-action="time">時間を進める</button>
+      <button type="button" id="notebook-btn" aria-expanded="false">ねこ手帳</button>
     </div>
-    <p id="hint">←→↑↓キー / WASD / タップ・クリックで移動。光る場所に近づくと、町のようすが読める。</p>
+    <p id="hint">←→↑↓キー / WASD / タップ・クリックで移動。光る場所に近づくと、町のようすが読める。場所ごとに猫らしい行動ができて、匂いや落とし物、町の豆知識が手帳に集まる。</p>
+    <section id="notebook" hidden aria-label="ねこ手帳"></section>
     <div id="log-wrap">
       <div id="log-title">今日見たこと <span id="seen-count"></span></div>
       <ul id="log"></ul>
